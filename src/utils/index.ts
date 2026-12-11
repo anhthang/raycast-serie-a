@@ -16,3 +16,9 @@ export const teamUrl = (team: Team) => `${siteUrl}/team/${teamSlug(team)}`;
 
 export const matchUrl = (match: Match, competition = "serie-a") =>
   `${siteUrl}/${competition}/match/${match.matchId.split("::").pop()}/${teamSlug(match.home)}-vs-${teamSlug(match.away)}`;
+
+// The minute in play, with any added time: "67'", "90'+4".
+export const matchClock = (match: Match) =>
+  Number(match.additionalTime) > 0
+    ? `${match.time}'+${match.additionalTime}`
+    : `${match.time}'`;

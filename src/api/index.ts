@@ -1,3 +1,4 @@
+import { withCache } from "@raycast/utils";
 import axios from "axios";
 import { Match, Matchday, Player, Season, Standing, Team } from "../types";
 
@@ -43,6 +44,38 @@ export const getMatches = async (
       matchdayId,
     })
   ).matches;
+
+// The season's id is a random token, not derivable from the date, so the current one comes from the platform: cached,
+// since it changes once a year.
+export const getCurrentSeasonId = withCache(
+  async (): Promise<string> => {
+    const [season] = await getSeasons(competitionIds.serieA);
+    if (!season) throw new Error("No Serie A season found");
+
+    return season.seasonId;
+  },
+  { maxAge: 12 * 60 * 60 * 1000 },
+);
+
+// The matchday under way or next to be played, and the one after it. Once every matchday is played, the last one.
+export const getUpcomingMatchdays = async (seasonId: string) => {
+  const matchdays = await getMatchdays(seasonId);
+  const index = matchdays.findIndex((m) => m.matchdayStatus !== "Played");
+  const current = index < 0 ? matchdays.length - 1 : index;
+
+  return {
+    current: matchdays[current] as Matchday | undefined,
+    next: index < 0 ? undefined : matchdays[current + 1],
+  };
+};
+
+// The matches of the matchday the widgets show.
+export const getUpcomingMatches = async (): Promise<Match[]> => {
+  const seasonId = await getCurrentSeasonId();
+  const { current } = await getUpcomingMatchdays(seasonId);
+
+  return current ? getMatches(seasonId, current.matchSetId) : [];
+};
 
 export const getTeams = async (seasonId: string): Promise<Team[]> =>
   (await get<{ teams: Team[] }>(`seasons/${seasonId}/teams`)).teams;

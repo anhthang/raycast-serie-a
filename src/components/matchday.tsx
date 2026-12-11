@@ -2,7 +2,7 @@ import { Action, ActionPanel, Color, Icon, Image, List } from "@raycast/api";
 import { formatDate } from "date-fns";
 import { JSX } from "react";
 import { Match } from "../types";
-import { matchUrl } from "../utils";
+import { matchClock, matchUrl } from "../utils";
 
 interface PropsType {
   date: string;
@@ -14,11 +14,6 @@ interface PropsType {
 
 const score = (match: Match) =>
   `${match.home.shortName} ${match.providerHomeScore ?? 0} - ${match.providerAwayScore ?? 0} ${match.away.shortName}`;
-
-const clock = (match: Match) =>
-  Number(match.additionalTime) > 0
-    ? `${match.time}'+${match.additionalTime}`
-    : `${match.time}'`;
 
 export default function Matchday(props: PropsType) {
   const { date, fixtures, competition, actionPanel } = props;
@@ -49,7 +44,7 @@ export default function Matchday(props: PropsType) {
         if (match.status === "LIVE") {
           icon = { source: Icon.Livestream, tintColor: Color.Red };
           accessories.unshift({
-            tag: { value: clock(match), color: Color.Red },
+            tag: { value: matchClock(match), color: Color.Red },
           });
         } else if (match.status === "FINISHED") {
           icon = { source: Icon.CheckCircle, tintColor: Color.Green };
