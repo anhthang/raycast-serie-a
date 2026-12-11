@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "serie-a",
   "title": "Lega Serie A",
-  "description": "Follow Italian Serie A football: league table, fixtures, results, live commentary, clubs, Coppa Italia and European matches.",
+  "description": "Follow Italian Serie A football: league table, fixtures and results with live scores, clubs and squads, and the Coppa Italia.",
   "icon": "icon.png",
   "author": "anhthang",
   "license": "MIT",
@@ -25,7 +25,7 @@
     {
       "name": "result",
       "title": "Fixtures & Results",
-      "description": "Check match results, fixtures, and live commentary for Serie A games.",
+      "description": "Check match results, fixtures and live scores for Serie A games.",
       "mode": "view"
     },
     {
@@ -40,19 +40,13 @@
       "icon": "coppa_icon.png",
       "description": "Follow the latest Coppa Italia fixtures and results.",
       "mode": "view"
-    },
-    {
-      "name": "international",
-      "title": "International Matches",
-      "description": "Track Italian teams in international competitions.",
-      "mode": "view"
     }
   ],
   "preferences": [
     {
       "name": "language",
       "title": "Language",
-      "description": "Select your preferred language for the app interface.",
+      "description": "Language of the legaseriea.it pages the extension opens.",
       "required": false,
       "type": "dropdown",
       "default": "en",
@@ -66,14 +60,6 @@
           "value": "it"
         }
       ]
-    },
-    {
-      "name": "apikey",
-      "title": "API Key",
-      "description": "Enter API key to access detailed statistics and data.",
-      "required": false,
-      "type": "textfield",
-      "default": "6ec86554c866385c5e61216867c1dd3d7fc25cc6"
     }
   ],
   "dependencies": {

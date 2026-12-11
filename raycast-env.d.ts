@@ -8,10 +8,8 @@
 /* eslint-disable @typescript-eslint/ban-types */
 
 type ExtensionPreferences = {
-  /** Language - Select your preferred language for the app interface. */
-  "language": "en" | "it",
-  /** API Key - Enter API key to access detailed statistics and data. */
-  "apikey": string
+  /** Language - Language of the legaseriea.it pages the extension opens. */
+  "language": "en" | "it"
 }
 
 /** Preferences accessible in all the extension's commands */
@@ -26,8 +24,6 @@ declare namespace Preferences {
   export type Club = ExtensionPreferences & {}
   /** Preferences accessible in the `coppa` command */
   export type Coppa = ExtensionPreferences & {}
-  /** Preferences accessible in the `international` command */
-  export type International = ExtensionPreferences & {}
 }
 
 declare namespace Arguments {
@@ -39,7 +35,5 @@ declare namespace Arguments {
   export type Club = {}
   /** Arguments passed to the `coppa` command */
   export type Coppa = {}
-  /** Arguments passed to the `international` command */
-  export type International = {}
 }
 
