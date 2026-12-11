@@ -13,6 +13,13 @@ Follow Italian Serie A football: league table, fixtures and results with live sc
 * **Club Details:** Explore each Serie A club's stadium and squad, with player profiles.
 * **Coppa Italia:** Follow the current Coppa Italia round by round.
 
+**Widgets:**
+
+* **Next Match:** Count down to the next Serie A match, of every club or the one you choose, and follow its score and minute live.
+* **League Table:** The current table in Root Search, with your favorite club highlighted and kept on the card.
+* **Matchday:** Every match of the current matchday, with live scores, kick-off times and results.
+* **My Club:** Your favorite club's position, points, next match and recent form.
+
 ## Issues
 
 Report bugs or suggest improvements by creating an issue [here](https://github.com/anhthang/raycast-serie-a/issues).
