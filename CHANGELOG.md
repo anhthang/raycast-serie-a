@@ -1,6 +1,6 @@
 # Lega Serie A Changelog
 
-## [New Data & Matchday Widgets] - {PR_MERGE_DATE}
+## [A New Era] - {PR_MERGE_DATE}
 
 - Added the Next Match widget, which counts down to the next Serie A match, of every club or the one you choose, and shows the score and minute while it's played.
 - Added the League Table widget, with your favorite club highlighted and kept on the card.
