@@ -1,5 +1,15 @@
 # Lega Serie A Changelog
 
+## [New Lega Serie A Data] - {PR_MERGE_DATE}
+
+- Fixed every command after Lega Serie A moved its site and data to a new platform: tables, fixtures and results, clubs, squads and Coppa Italia load again.
+- Listed seasons straight from Lega Serie A, so the current season appears as soon as it starts. Tables are available from the 2023/24 season on.
+- Showed each club's stadium, with its city, address, capacity and opening year, in Club Details.
+- Showed the minute of matches in progress, and marked postponed or canceled matches.
+- Removed the International Matches command: Lega Serie A no longer publishes Italian clubs' European matches.
+- Removed the API Key preference, which the new data no longer needs.
+- Updated the description to match what the extension shows.
+
 ## API Modernization - 2025-10-28
 
 - Migrated standings data fetching to API v3.
